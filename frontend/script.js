@@ -20,7 +20,7 @@ async function getTemperature() {
     }
 }
 
-document.getElementById("refresh-button").addEventListener("click", getTemperature);
+
 
 // Get temperature when the page loads
 getTemperature();

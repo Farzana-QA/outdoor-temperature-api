@@ -1,0 +1,23 @@
+
+body {
+    background-color: #f0f4f8;
+}
+
+.temperature-card {
+    background-color: white;
+    width: 300px;
+    height: 300px;
+    border-radius: 30px;
+    padding: 60px 20px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+#temperature {
+    font-size: 40px;
+    margin-top: 20px;
+}
+
+#measurement-info {
+    font-size: 12px;
+    color: gray;
+}

@@ -30,12 +30,29 @@ def root():
     return {"message": "Outdoor Temperature API is running"}
 
 
-@app.post("/api/measurements/outdoor/temperature/")
+@app.post(
+    "/api/measurements/outdoor/temperature/",
+    summary="Add an outdoor temperature measurement",
+    description="Receives and validates an outdoor temperature measurement.",
+    responses={
+        400: {
+            "description": "Invalid measurement data."
+        }
+    }
+)
 def add_measurement(measurement: TemperatureMeasurement):
     return service.add_measurement(measurement)
 
-
-@app.get("/api/measurements/outdoor/temperature/")
+@app.get(
+    "/api/measurements/outdoor/temperature/",
+    summary="Get the latest outdoor temperature measurement",
+    description="Returns the latest measurement, or a message if no measurement has been received yet.",
+    responses={
+        200: {
+            "description": "Returns the latest measurement or a message if no measurement exists."
+        }
+    }
+)
 def get_latest_measurement():
     measurement = service.get_latest_measurement()
 

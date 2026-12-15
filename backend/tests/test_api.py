@@ -6,6 +6,15 @@ from api.main import app, service
 
 client = TestClient(app)
 
+def create_valid_measurement_data():
+    return {
+        "deviceId": "temp-outside-01",
+        "type": "temperature",
+        "location": "outside",
+        "value": -2.5,
+        "unit": "°C",
+        "timestamp": "2026-12-15T09:00:00+01:00"
+    }
 
 @pytest.fixture(autouse=True)
 def reset_measurements():
@@ -198,4 +207,99 @@ def test_post_measurement_without_timezone_returns_400():
     assert response.status_code == 400
 
 
+def test_post_measurement_without_device_id_returns_400():
+    measurement = create_valid_measurement_data()
+    del measurement["deviceId"]
 
+    response = client.post(
+        "/api/measurements/outdoor/temperature/",
+        json=measurement
+    )
+
+    assert response.status_code == 400
+
+
+def test_post_measurement_without_type_returns_400():
+    measurement = create_valid_measurement_data()
+    del measurement["type"]
+
+    response = client.post(
+        "/api/measurements/outdoor/temperature/",
+        json=measurement
+    )
+
+    assert response.status_code == 400
+
+
+def test_post_measurement_without_location_returns_400():
+    measurement = create_valid_measurement_data()
+    del measurement["location"]
+
+    response = client.post(
+        "/api/measurements/outdoor/temperature/",
+        json=measurement
+    )
+
+    assert response.status_code == 400
+
+
+def test_post_measurement_without_value_returns_400():
+    measurement = create_valid_measurement_data()
+    del measurement["value"]
+
+    response = client.post(
+        "/api/measurements/outdoor/temperature/",
+        json=measurement
+    )
+
+    assert response.status_code == 400
+
+
+def test_post_measurement_without_unit_returns_400():
+    measurement = create_valid_measurement_data()
+    del measurement["unit"]
+
+    response = client.post(
+        "/api/measurements/outdoor/temperature/",
+        json=measurement
+    )
+
+    assert response.status_code == 400
+
+
+def test_post_measurement_without_timestamp_returns_400():
+    measurement = create_valid_measurement_data()
+    del measurement["timestamp"]
+
+    response = client.post(
+        "/api/measurements/outdoor/temperature/",
+        json=measurement
+    )
+
+    assert response.status_code == 400
+
+
+def test_post_measurement_with_empty_string_device_id_returns_400():
+    measurement = create_valid_measurement_data()
+    measurement["deviceId"] = ""
+
+    response = client.post(
+        "/api/measurements/outdoor/temperature/",
+        json=measurement
+    )
+
+    assert response.status_code == 400
+
+
+def test_post_measurement_with_invalid_timestamp_returns_400():
+        
+        
+    measurement = create_valid_measurement_data()
+    measurement["timestamp"] = "not-a-valid-timestamp"
+
+    response = client.post(
+        "/api/measurements/outdoor/temperature/",
+        json=measurement
+    )
+
+    assert response.status_code == 400

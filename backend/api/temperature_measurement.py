@@ -12,6 +12,8 @@ class TemperatureMeasurement(BaseModel):
     value: FiniteFloat
     unit: str
     timestamp: datetime
+
+    
     @field_validator("deviceId")
     @classmethod
     def validate_device_id(cls, value: str) -> str:

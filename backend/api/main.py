@@ -2,6 +2,7 @@
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
+from fastapi.middleware.cors import CORSMiddleware
 
 from .temperature_measurement import TemperatureMeasurement
 from .measurement_service import MeasurementService
@@ -9,6 +10,17 @@ from .measurement_service import MeasurementService
 app = FastAPI(
     title="Outdoor Temperature API",
     description="API for receiving and retrieving outdoor temperature measurements."
+)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "http://127.0.0.1:5500",
+        "http://localhost:5500"
+    ],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
 )
 
 

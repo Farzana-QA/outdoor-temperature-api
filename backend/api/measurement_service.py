@@ -1,5 +1,5 @@
 
-from temperature_measurement import TemperatureMeasurement
+from .temperature_measurement import TemperatureMeasurement
 
 
 class MeasurementService:

@@ -178,4 +178,4 @@ Measurements are stored in memory. They are not permanently saved and are cleare
 
 ## 10. AI Usage
 
-ChatGPT was used as a support tool for debugging and guidance during development. The code was reviewed, tested and documented as part of the individual implementation.
+ChatGPT was used for debugging and documentation during development. It also helped me solve the `httpx` and `httpx2` compatibility issue when setting up automated tests.
